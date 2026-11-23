@@ -38,7 +38,9 @@ export default async function Home() {
 
         <div className="content-count" aria-live="polite">
           <span className="count-label">Conteúdos publicados</span>
-          <strong>{total ? total.toLocaleString('pt-BR') : 'Indisponível'}</strong>
+          <strong>
+            {total ? total.toLocaleString('pt-BR') : 'Indisponível'}
+          </strong>
         </div>
 
         <a
