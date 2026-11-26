@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write \"app/**/*.{js,css}\" eslint.config.mjs package.json README.md",
-    "format:check": "prettier --check \"app/**/*.{js,css}\" eslint.config.mjs package.json README.md"
+    "format:check": "prettier --check \"app/**/*.{js,css}\" eslint.config.mjs package.json README.md",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.2.12",
@@ -19,6 +20,15 @@
   "devDependencies": {
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
     "prettier": "^3.10.1"
+  },
+  "lint-staged": {
+    "**/*.{js,mjs}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "**/*.{css,json,md}": "prettier --write"
   }
 }
