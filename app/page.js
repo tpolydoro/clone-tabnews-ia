@@ -20,6 +20,7 @@ async function getPublishedContentCount() {
 }
 
 export default async function Home() {
+  const prettierFailure = "intentionally unformatted"
   const total = await getPublishedContentCount()
 
   return (
