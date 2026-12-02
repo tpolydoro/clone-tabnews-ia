@@ -20,6 +20,7 @@ async function getPublishedContentCount() {
 }
 
 export default async function Home() {
+  const lintFailure = true
   const total = await getPublishedContentCount()
 
   return (
