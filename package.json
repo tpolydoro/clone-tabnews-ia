@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "npm run build && start-server-and-test \"next start --hostname 127.0.0.1 --port 3100\" tcp:127.0.0.1:3100 \"vitest run\"",
     "lint": "eslint .",
     "format": "prettier --write \"app/**/*.{js,css}\" eslint.config.mjs package.json README.md",
     "format:check": "prettier --check \"app/**/*.{js,css}\" eslint.config.mjs package.json README.md",
@@ -22,7 +23,9 @@
     "eslint-config-next": "^16.4.6",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.1",
+    "start-server-and-test": "^3.0.13",
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "**/*.{js,mjs}": [
