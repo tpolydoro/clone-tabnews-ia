@@ -29,7 +29,7 @@ export default async function Home() {
 
       <section className="construction-content" aria-labelledby="page-title">
         <p className="eyebrow">TabNews / nova fase</p>
-        <h1 id="page-title">Em manutenção</h1>
+        <h1 id="page-title">Em Construção</h1>
         <p className="intro">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
