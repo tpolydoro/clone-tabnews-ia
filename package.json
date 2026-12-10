@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "npm run build && start-server-and-test \"next start --hostname 127.0.0.1 --port 3100\" tcp:127.0.0.1:3100 \"vitest run\"",
+    "pretest": "docker compose up -d --wait postgres",
+    "test": "npm run build && node --env-file=.env.development node_modules/start-server-and-test/src/bin/start.js \"next start --hostname 127.0.0.1 --port 3100\" tcp:127.0.0.1:3100 \"vitest run\"",
     "lint": "eslint .",
     "format": "prettier --write \"app/**/*.{js,css}\" eslint.config.mjs package.json README.md",
     "format:check": "prettier --check \"app/**/*.{js,css}\" eslint.config.mjs package.json README.md",
@@ -14,11 +15,13 @@
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "19.2.0",
     "react-confetti": "^6.4.0",
     "react-dom": "19.2.0"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "husky": "^9.1.7",
