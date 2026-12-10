@@ -35,6 +35,8 @@ O projeto ainda esta em estagio inicial. Atualmente, a aplicacao exibe uma lista
 
 ## Diretrizes de desenvolvimento
 
+- Toda rota deve ter um teste E2E que faça uma requisição HTTP ao servidor real, com PostgreSQL real disponível. Para rotas que consultam o banco, valide a resposta contra o banco real, sem mocks.
+
 - Preserve o uso do App Router e a estrutura existente em `app/`.
 - Mantenha o idioma da interface e dos metadados em portugues do Brasil quando nao houver requisito contrario.
 - Antes de considerar uma alteracao concluida, execute `npm run lint` e `npm run format:check`.
