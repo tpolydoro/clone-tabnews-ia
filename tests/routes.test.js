@@ -3,6 +3,10 @@ import { expect, test } from 'vitest'
 
 const baseUrl = 'http://127.0.0.1:3100'
 
+test('consulta o status sem validar a resposta', async () => {
+  await fetch(`${baseUrl}/api/v1/status`)
+})
+
 test('a home retorna 200 e exibe o título Em Construção', async () => {
   const response = await fetch(baseUrl, { redirect: 'manual' })
 
